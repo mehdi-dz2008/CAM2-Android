@@ -1,3 +1,4 @@
+
 name: Build CAM 2 APK
 
 on:
@@ -9,6 +10,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: CAM2-Android
 
     steps:
       - name: Checkout
@@ -44,4 +49,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: CAM2-debug-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: CAM2-Android/android/app/build/outputs/apk/debug/app-debug.apk
+          
